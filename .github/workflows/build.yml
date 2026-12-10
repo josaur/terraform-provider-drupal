@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - run: go vet ./...
+      - run: go build ./...
+      - name: Start Drupal
+        run: ci/start-drupal.sh docker 8080
+      - name: Acceptance tests
+        env:
+          TF_ACC: "1"
+          DRUPAL_URL: http://localhost:8080
+          DRUPAL_USERNAME: admin
+          DRUPAL_PASSWORD: admin
+        run: go test -v -timeout 10m ./...

@@ -1,0 +1,4 @@
+terraform-provider-drupal
+*.tfstate*
+.terraform/
+.terraform.lock.hcl
