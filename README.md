@@ -14,7 +14,7 @@ Manages Drupal user accounts with Terraform, through the JSON:API module of Drup
 
 - Modules **JSON:API** and **HTTP Basic Authentication** (both part of core) are enabled.
 - JSON:API accepts writes: *Configuration > Web services > JSON:API > Accept all JSON:API create, read, update, and delete operations*.
-- An account for Terraform that may administer users and, to assign roles, administer permissions. Such an account is effectively an administrator, so protect its password and only use HTTPS.
+- An account for Terraform with the permissions *Administer users* and *Administer permissions*. Such an account can give itself any role, so protect its password and only use HTTPS.
 
 ## Usage
 
@@ -32,7 +32,7 @@ resource "drupal_user" "reporting" {
 }
 ```
 
-More in [examples/](examples/).
+Full documentation: [docs/](docs/index.md). More examples: [examples/](examples/).
 
 ## Limitations
 
